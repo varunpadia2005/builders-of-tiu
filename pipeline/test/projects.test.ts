@@ -5,6 +5,8 @@ import { stackOf } from "../src/stack";
 
 test("stack: framework first, what it is built on left out, language last, three at most", () => {
   const pkg = (d: string[]) => JSON.stringify({ dependencies: Object.fromEntries(d.map((x) => [x, "1"])) });
+  expect(stackOf({ package: [pkg(["ioredis", "pg", "postgres"])] }, [], "TypeScript")).toEqual(["postgresql", "redis", "typescript"]);
+  expect(stackOf({ python: ["redis==5\npsycopg2-binary"] }, [], "Python")).toEqual(["postgresql", "redis", "python"]);
   expect(stackOf({ package: [pkg(["next", "react", "mongoose", "three"])] }, [], "TypeScript")).toEqual(["nextjs", "threejs", "typescript"]);
   expect(stackOf({ package: [pkg(["expo", "react", "react-native"])] }, ["fastapi"], "TypeScript")).toEqual(["expo", "fastapi", "typescript"]);
   expect(stackOf({ python: ["Flask==2.0\nscikit_learn>=1\n# torch"] }, [], "Python")).toEqual(["flask", "scikitlearn", "python"]);
